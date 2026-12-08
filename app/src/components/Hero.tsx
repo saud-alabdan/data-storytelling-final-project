@@ -72,21 +72,21 @@ export function CinematicHero({ lean = false }: { lean?: boolean }) {
       </motion.div>
 
       <div className="wrap hero-copy">
-        <motion.div className="eyebrow" style={{ color: '#E4EBE7' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0 }}>
+        {!lean && <motion.div className="eyebrow" style={{ color: '#E4EBE7' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0 }}>
           {meta.course} · {meta.academy}
-        </motion.div>
+        </motion.div>}
         <h1 className="display" style={{ fontSize: 'clamp(46px, 7.6vw, 112px)', margin: '20px 0 0', lineHeight: 1.1, color: '#F6F4EE' }}>
           <MaskReveal as="div" delay={0.85}>السياحة الريفية</MaskReveal>
           <MaskReveal as="div" delay={1.0}><span style={{ color: 'var(--sand)' }}>{lean ? 'فـي أبـهـا' : 'في أبها'}</span></MaskReveal>
         </h1>
         <motion.p className="lede" style={{ marginTop: 26, color: '#E4EBE7', maxWidth: '46ch' }} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.8, duration: 0.8, ease: quintOut }}>
-          كيف نوزّع الطلب على السنة، ونرفع جودة التجربة؟ قراءة لبيانات تدريبية تنتهي إلى <Hl delay={2.4}>ثلاثة قرارات</Hl>.
+          {lean ? <>كيف نوزّع الطلب على السنة، ونرفع جودة التجربة؟</> : <>كيف نوزّع الطلب على السنة، ونرفع جودة التجربة؟ قراءة لبيانات تدريبية تنتهي إلى <Hl delay={2.4}>ثلاثة قرارات</Hl>.</>}
         </motion.p>
-        <motion.div style={{ display: 'flex', gap: 12, marginTop: 30, flexWrap: 'wrap', alignItems: 'center' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2 }}>
+        {!lean && <motion.div style={{ display: 'flex', gap: 12, marginTop: 30, flexWrap: 'wrap', alignItems: 'center' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2 }}>
           <a className="btn" href="#kpis" onClick={e => { e.preventDefault(); document.getElementById('kpis')?.scrollIntoView({ behavior: 'smooth' }) }} style={{ background: '#F6F4EE', color: 'var(--ink)', borderColor: '#F6F4EE' }}>ابدأ القراءة <span className="arrow">↓</span></a>
           {!lean && <a className="btn ghost" href="#/executive" style={{ color: '#F6F4EE', borderColor: 'rgba(246,244,238,.45)' }}>العرض التنفيذي</a>}
           <span className="chip sim" style={{ marginInlineStart: 6 }}>بيانات تدريبية</span>
-        </motion.div>
+        </motion.div>}
       </div>
 
       <div className="hero-qatt"><QattBand height={34} delay={2.0} play /></div>

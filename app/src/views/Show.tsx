@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { MarketsMultiples, MarketsYearly, MixBars, RankShift, SeasonalIndex, Simpson } from '../charts/charts'
+import { MixBars, RankShift, SeasonalIndex, Simpson } from '../charts/charts'
 import { CinematicHero } from '../components/Hero'
 import { Hl, MaskReveal, quintOut } from '../components/motion'
 import { QattRule } from '../components/Qatt'
@@ -9,7 +9,13 @@ import { fmt } from '../lib/format'
 import { LandingKpis } from './LandingParts'
 import { Chapter, Fig, Scrolly } from './Story'
 
-/* صفحة العرض أمام المتدربين: مؤشرات، أربعة فصول، أداة قرار واحدة، ثلاثة قرارات */
+/* صفحة العرض أمام المتدربين: مؤشرات، ثلاثة فصول، أداة قرار واحدة، ثلاثة قرارات */
+const REPO = 'https://github.com/saud-alabdan/data-storytelling-final-project'
+const NOTEBOOK = 'https://colab.research.google.com/github/saud-alabdan/data-storytelling-final-project/blob/main/source/colab/Abha_Rural_Tourism.ipynb'
+/* صياغة العرض: توصية الشتاء من سلسلة زوار أبها، دون ربطها بسوق بعينه */
+const SHOW_TITLE: Record<string, string> = { R2: 'تقويم فعاليات للأشهر الشتوية الأهدأ' }
+const fadeUp = { initial: { opacity: 0, y: 10 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.6, ease: quintOut } }
+
 export default function Show() {
   const l23 = labs.l23, l24 = labs.l24, l22 = labs.l22
   const farm = l22.sites.find((s: { site: string }) => s.site === 'مزارع المدرجات')
@@ -29,17 +35,7 @@ export default function Show() {
         />
       </Chapter>
 
-      <Chapter n="02" kicker="من أين يأتون" title="النمو يأتي من خارج المنطقة">
-        <Scrolly
-          render={i => i === 0 ? <Fig ev="E08"><MarketsYearly /></Fig> : <Fig ev="E09"><MarketsMultiples /></Fig>}
-          steps={[
-            <><h3>السوق المحلي يتراجع</h3><p>زوار «تلال» انخفضوا <span className="num">6.2%</span>، والخليج نما <span className="num">39%</span>، وآسيا <span className="num">42%</span>، وأوروبا <Hl>56%</Hl>.</p></>,
-            <><h3>والأسواق تتكامل</h3><p>الخليج يبلغ ذروته في يوليو، وأوروبا في <Hl>ديسمبر</Hl>. موسمان متعاكسان، فالسوق الأوروبي يملأ الشتاء الذي يتركه الخليج.</p></>,
-          ]}
-        />
-      </Chapter>
-
-      <Chapter n="03" kicker="أين تتعثر التجربة" title="العدد يقيس العبء، والمعدل يقيس التجربة">
+      <Chapter n="02" kicker="أين تتعثر التجربة" title="العدد يقيس العبء، والمعدل يقيس التجربة">
         <Scrolly
           render={i => <Fig ev="E05"><RankShift highlight={i === 0 ? ['تلفريك أبها'] : ['مزارع المدرجات', 'مسار الوادي', 'تلفريك أبها']} /></Fig>}
           steps={[
@@ -49,7 +45,7 @@ export default function Show() {
         />
       </Chapter>
 
-      <Chapter n="04" kicker="ما الذي يخفيه المتوسط" title="كل فئة تحسنت، والمتوسط انخفض">
+      <Chapter n="03" kicker="ما الذي يخفيه المتوسط" title="كل فئة تحسنت، والمتوسط انخفض">
         <Scrolly
           render={i => <Fig ev="E07"><Simpson step={i === 0 ? 1 : 3} />{i === 1 && <div style={{ marginTop: 18 }}><div className="small muted" style={{ marginBottom: 6 }}>حصة المستجيبين</div><MixBars /></div>}</Fig>}
           steps={[
@@ -62,7 +58,7 @@ export default function Show() {
       <section className="sims">
         <QattRule />
         <div className="wrap section">
-          <div className="eyebrow">جرّب القرار</div>
+          <motion.div className="eyebrow" {...fadeUp}>جرّب القرار</motion.div>
           <h2 className="display" style={{ fontSize: 'clamp(30px, 4vw, 54px)', margin: '14px 0 28px' }}>
             <MaskReveal as="div">حرّك المؤشر، وراقب الفائدة والمخاطرة</MaskReveal>
           </h2>
@@ -72,7 +68,7 @@ export default function Show() {
 
       <QattRule />
       <section className="wrap section">
-        <div className="eyebrow">المطلوب</div>
+        <motion.div className="eyebrow" {...fadeUp}>المطلوب</motion.div>
         <h2 className="display" style={{ fontSize: 'clamp(30px, 4vw, 54px)', margin: '14px 0 32px' }}>
           <MaskReveal as="div">ثلاثة قرارات</MaskReveal>
         </h2>
@@ -83,7 +79,7 @@ export default function Show() {
               <h3>{d.title}</h3>
               <p className="small muted">{d.why}</p>
               <ul className="ask-recs">
-                {(d.recommendations as string[]).map(r => <li key={r}>{RC[r].title}</li>)}
+                {(d.recommendations as string[]).map(r => <li key={r}>{SHOW_TITLE[r] ?? RC[r].title}</li>)}
               </ul>
             </motion.div>
           ))}
@@ -91,7 +87,35 @@ export default function Show() {
       </section>
 
       <footer className="show-foot">
-        <div className="wrap">{meta.author} · {meta.course} · {meta.academy} · {meta.data_note}</div>
+        <div className="wrap">
+          <motion.div className="foot-thanks" {...fadeUp}>
+            <div className="foot-k">بإشراف</div>
+            <div className="foot-name">الأستاذة لطيفة العبدالمحسن</div>
+            <p>شكرٌ وامتنان لإشرافها وتوجيهها طوال الدورة؛ هذا العمل ثمرة ما تعلّمناه منها.</p>
+          </motion.div>
+          <div className="foot-grid">
+            <div>
+              <div className="foot-k">إعداد</div>
+              <div className="foot-v">{meta.author}</div>
+              <div className="foot-s">المشروع الختامي</div>
+            </div>
+            <div>
+              <div className="foot-k">الدورة</div>
+              <div className="foot-v">{meta.course}</div>
+              <div className="foot-s">{meta.academy}</div>
+            </div>
+            <div>
+              <div className="foot-k">روابط المشروع</div>
+              <ul className="foot-links">
+                <li><a href="#/">الموقع الكامل ←</a></li>
+                <li><a href="#/method">المنهجية وسلسلة الأدلة ←</a></li>
+                <li><a href={NOTEBOOK} target="_blank" rel="noreferrer">دفتر Colab ↗</a></li>
+                <li><a href={REPO} target="_blank" rel="noreferrer">المستودع على GitHub ↗</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="foot-note">{meta.data_note}</div>
+        </div>
       </footer>
     </article>
   )

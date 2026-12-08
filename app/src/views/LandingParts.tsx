@@ -11,16 +11,15 @@ const NOTEBOOK = 'https://colab.research.google.com/github/saud-alabdan/data-sto
 export function LandingKpis() {
   const l23 = labs.l23, l22 = labs.l22, l24 = labs.l24
   const farm = l22.sites.find((s: { site: string }) => s.site === 'مزارع المدرجات')
-  const europe = (labs.l3m.yearly as { market: string; change_pct: number }[]).find(m => m.market === 'أوروبا')
-  const items = [
+  const items: { v: number; d: number; t: string; s: string; suf?: string }[] = [
     { v: l23.peak_index, d: 2, t: 'مؤشر يوليو الموسمي', s: `مقابل ${l23.low_index} في يناير` },
-    { v: europe?.change_pct ?? 55.6, d: 1, suf: '%', t: 'نمو الزوار الأوروبيين', s: '2023 إلى 2025' },
+    { v: labs.l21.r_weekly, d: 2, t: 'ارتباط التذاكر بالإشغال', s: `أسبوعيًا، على ${labs.l21.weeks ?? 156} أسبوعًا` },
     { v: farm.rate, d: 1, t: 'شكوى لكل 1,000 زائر', s: 'في مزارع المدرجات، الأعلى معدلًا' },
     { v: l24.overall2025, d: 2, t: 'متوسط الرضا 2025', s: `من ${l24.overall2024} في 2024، مع تحسن كل فئة` },
   ]
   return (
     <section id="kpis" className="wrap" style={{ paddingBlock: 'clamp(48px, 6vw, 84px)' }}>
-      <div className="eyebrow">المؤشرات الرئيسية</div>
+      <motion.div className="eyebrow" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: quintOut }}>المؤشرات الرئيسية</motion.div>
       <div className="kpi4">
         {items.map((x, i) => (
           <Rise key={x.t} i={i}>
