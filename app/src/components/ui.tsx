@@ -64,7 +64,6 @@ export function EvidenceProvider({ children }: { children: ReactNode }) {
 }
 
 const KIND: Record<string, string> = { D: 'قرار', R: 'توصية', I: 'استنتاج', E: 'دليل', DS: 'مجموعة بيانات' }
-const kindOf = (id: string) => (id.startsWith('DS') ? 'DS' : id[0])
 
 function Trail({ id, onClose, onPick }: { id: string; onClose: () => void; onPick: (id: string) => void }) {
   const c = chainFor(id)
