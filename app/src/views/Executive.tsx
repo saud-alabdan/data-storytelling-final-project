@@ -55,7 +55,7 @@ function Matrix() {
       <div className="ex-chart">
         <div className="matrix">
           <div className="matrix-y">الأثر ↑</div>
-          <div className="matrix-x">← الجهد الأقل</div>
+          <div className="matrix-x">الجهد يزداد ←</div>
           {[2, 1, 0].map(imp => [0, 1, 2].map(eff => (
             <div key={`${imp}${eff}`} className="matrix-cell" data-hot={imp === 2 && eff === 0 ? 'true' : undefined}>
               {recommendations.filter(r => lv(r.impact) === imp && lv(r.effort) === eff).map((r, i) => {

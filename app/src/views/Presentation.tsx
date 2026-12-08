@@ -23,7 +23,7 @@ function Finding({ n, kicker, title, points, chart, ev }: { n: string; kicker: s
       <div className="pr-split">
         <div className="panel" style={{ padding: 'clamp(14px, 2vw, 24px)' }}>{chart}</div>
         <div>
-          <ol className="pr-points">{points.map((p, i) => <motion.li key={i} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8 + i * 0.18, duration: 0.6, ease: quintOut }}>{p}</motion.li>)}</ol>
+          <ol className="pr-points">{points.map((p, i) => <motion.li key={i} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8 + i * 0.18, duration: 0.6, ease: quintOut }}><span>{p}</span></motion.li>)}</ol>
           <button className="chip id" onClick={() => open(ev)} style={{ marginTop: 14 }}>{ev} · افتح الدليل ←</button>
         </div>
       </div>

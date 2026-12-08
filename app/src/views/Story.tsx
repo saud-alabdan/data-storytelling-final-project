@@ -164,7 +164,7 @@ export default function Story() {
         <div className="wrap section">
           <div className="eyebrow">إلى القرار</div>
           <h2 className="display" style={{ fontSize: 'clamp(30px, 4vw, 54px)', margin: '14px 0 36px', maxWidth: '20ch' }}>ست توصيات، مرتبة حسب الأثر والجهد</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 1, background: 'var(--stage-hair)' }}>
+          <div className="recs3" style={{ display: 'grid', gap: 1, background: 'var(--stage-hair)' }}>
             <AnimatePresence>
               {recommendations.map((r, i) => (
                 <motion.div key={r.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.7, ease: quintOut }}

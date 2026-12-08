@@ -224,8 +224,8 @@ export function Simpson({ step = 2, height = 360 }: { step?: number; height?: nu
         {showOverall && (
           <g {...tipProps(tip, <><div className="tt-k">المتوسط العام المرجح</div>{L.overall2024} ← {L.overall2025}<div className="tt-k">بمزيج 2024: {L.overall2025_at_2024_mix}</div></>)}>
             <motion.line x1={x0} y1={y(L.overall2024)} stroke="var(--ink)" strokeWidth={4} strokeLinecap="round" initial={{ x2: x0, y2: y(L.overall2024) }} animate={seen ? { x2: x1, y2: y(L.overall2025) } : {}} transition={{ duration: 1.2, delay: 1.6, ease: cubicInOut }} />
-            <rect x={x0 - 44} y={y(L.overall2024) - 13} width={44} height={24} rx={12} fill="var(--ink)" />
-            <text x={x0 - 22} y={y(L.overall2024) + 4} textAnchor="middle" style={{ fill: 'var(--paper)', fontWeight: 700 }} className="num">{L.overall2024.toFixed(2)}</text>
+            <rect x={x0 + 6} y={y(L.overall2024) + 12} width={44} height={24} rx={12} fill="var(--ink)" />
+            <text x={x0 + 28} y={y(L.overall2024) + 29} textAnchor="middle" style={{ fill: 'var(--paper)', fontWeight: 700 }} className="num">{L.overall2024.toFixed(2)}</text>
             <motion.g initial={{ opacity: 0 }} animate={seen ? { opacity: 1 } : {}} transition={{ delay: 2.8 }}>
               <rect x={x1} y={y(L.overall2025) - 13} width={44} height={24} rx={12} fill="var(--clay)" />
               <text x={x1 + 22} y={y(L.overall2025) + 4} textAnchor="middle" style={{ fill: '#fff', fontWeight: 700 }} className="num">{L.overall2025.toFixed(2)}</text>
@@ -234,7 +234,7 @@ export function Simpson({ step = 2, height = 360 }: { step?: number; height?: nu
             {step >= 3 && (
               <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                 <line x1={x1 - 6} x2={x1 + 6} y1={y(L.overall2025_at_2024_mix)} y2={y(L.overall2025_at_2024_mix)} stroke="var(--ink)" strokeWidth={2} />
-                <text x={x1 - 10} y={y(L.overall2025_at_2024_mix) - 8} textAnchor="end" style={{ fontSize: 11.5, fill: 'var(--ink-2)' }}>بمزيج 2024: <tspan className="value">{L.overall2025_at_2024_mix}</tspan></text>
+                <text x={x1 - 10} y={y(L.overall2025_at_2024_mix) + 18} textAnchor="end" style={{ fontSize: 11.5, fill: 'var(--ink-2)' }}>بمزيج 2024: <tspan className="value">{L.overall2025_at_2024_mix}</tspan></text>
               </motion.g>
             )}
           </g>
@@ -330,6 +330,7 @@ export function MarketsYearly({ height = 300 }: { height?: number }) {
   const m = { t: 16, r: 150, b: 28, l: 40 }
   const x = d3.scalePoint([2023, 2024, 2025].map(String), [m.l, w - m.r])
   const y = d3.scaleLinear([0, 300], [h - m.b, m.t])
+  const ly = dodge(ys.map(s => y(s.values[2]) + 4), 17)
   return (
     <div ref={seenRef}><div ref={ref}>
       <svg className="chart" width={w} height={h} role="img" aria-label="الزوار السنويون حسب منطقة القدوم">
@@ -340,7 +341,6 @@ export function MarketsYearly({ height = 300 }: { height?: number }) {
         {ys.map((s, i) => {
           const d = d3.line<number>((_, j) => x(String(2023 + j))!, v => y(v))(s.values)!
           const c = YR_C[s.market]
-          const last = s.values[2]
           return (
             <g key={s.market}>
               <DrawPath d={d} stroke={c} width={2.4} play={seen} delay={i * 0.15} />
@@ -349,7 +349,7 @@ export function MarketsYearly({ height = 300 }: { height?: number }) {
                   initial={{ scale: 0 }} animate={seen ? { scale: 1 } : {}} transition={{ delay: 0.6 + j * 0.5 + i * 0.1 }}
                   {...tipProps(tip, <><div className="tt-k">{s.market} · {2023 + j}</div><b>{v}</b> ألف زائر</>)} />
               ))}
-              <motion.text x={w - m.r + 12} y={y(last) + 4 + (s.market === 'تلال' ? -6 : s.market === 'الخليج' ? 8 : 0)} className="label" initial={{ opacity: 0 }} animate={seen ? { opacity: 1 } : {}} transition={{ delay: 2 + i * 0.1 }}>
+              <motion.text x={w - m.r + 12} y={ly[i]} className="label" direction="rtl" textAnchor="end" initial={{ opacity: 0 }} animate={seen ? { opacity: 1 } : {}} transition={{ delay: 2 + i * 0.1 }}>
                 <tspan style={{ fontWeight: 700 }}>{s.market}</tspan>{' '}
                 <tspan className="value" style={{ fill: s.change_pct < 0 ? 'var(--clay)' : 'var(--ink)' }}>{signed(s.change_pct)}%</tspan>
               </motion.text>
@@ -527,4 +527,13 @@ export function SuppressionTable({ applyRule = true }: { applyRule?: boolean }) 
       rows={rows.map(r => [r.origin, mask(r.published, fmt(r.complaints)), mask(r.published, fmt(r.visitors)), mask(r.published, r.rate),
         applyRule ? (r.published ? <span className="chip">منشور</span> : <span className="chip" style={{ color: 'var(--clay)' }}>دون الحد</span>) : '—'])} />
   )
+}
+
+/** Spread label positions so that no two sit closer than `gap` px, keeping their order. */
+function dodge(ys: number[], gap: number): number[] {
+  const idx = ys.map((v, i) => [v, i] as const).sort((a, b) => a[0] - b[0])
+  const out = ys.slice()
+  let prev = -Infinity
+  for (const [v, i] of idx) { const nv = Math.max(v, prev + gap); out[i] = nv; prev = nv }
+  return out
 }
