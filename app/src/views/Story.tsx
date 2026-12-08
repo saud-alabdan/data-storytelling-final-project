@@ -10,7 +10,7 @@ import { DS, EV, labs, recommendations } from '../lib/data'
 import { fmt } from '../lib/format'
 
 /* خطوات التمرير: الخطوة النشطة تغيّر حالة الرسم الثابت بجانبها */
-function Scrolly({ steps, render }: { steps: ReactNode[]; render: (i: number) => ReactNode }) {
+export function Scrolly({ steps, render }: { steps: ReactNode[]; render: (i: number) => ReactNode }) {
   const [active, setActive] = useState(0)
   const refs = useRef<(HTMLDivElement | null)[]>([])
   useEffect(() => {
@@ -30,7 +30,7 @@ function Scrolly({ steps, render }: { steps: ReactNode[]; render: (i: number) =>
   )
 }
 
-function Chapter({ n, kicker, title, children }: { n: string; kicker: string; title: ReactNode; children: ReactNode }) {
+export function Chapter({ n, kicker, title, children }: { n: string; kicker: string; title: ReactNode; children: ReactNode }) {
   return (
     <section className="chapter">
       <div className="wrap">
@@ -52,7 +52,7 @@ function Ev({ id }: { id: string }) {
   return <button className="chip id" onClick={() => open(id)} title={EV[id]?.title}>{id} ←</button>
 }
 
-function Fig({ ev, children, caption }: { ev: string; children: ReactNode; caption?: ReactNode }) {
+export function Fig({ ev, children, caption }: { ev: string; children: ReactNode; caption?: ReactNode }) {
   return (
     <div className="panel" style={{ padding: 'clamp(16px, 2vw, 24px)' }}>
       {children}

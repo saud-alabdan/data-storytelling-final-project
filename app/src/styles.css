@@ -501,3 +501,35 @@ code { font-size: .88em; background: var(--paper-2); padding: 1px 6px; border-ra
   linear-gradient(to bottom, rgba(15,42,34,.55) 0%, rgba(15,42,34,0) 18%),
   linear-gradient(to top, rgba(15,42,34,.92) 0%, rgba(15,42,34,.55) 38%, rgba(15,42,34,.12) 70%, rgba(15,42,34,.25) 100%),
   linear-gradient(to left, rgba(15,42,34,.45), transparent 60%); }
+
+/* ---------- أداة القرار ---------- */
+:root { --ok: #1E7A55; --risk: #B23A2E; }
+.trade { background: var(--card); border: 1px solid var(--hair); border-radius: var(--radius); padding: clamp(20px, 3vw, 40px); display: grid; gap: 26px; }
+.trade-ctl { display: grid; gap: 12px; }
+.trade-q { display: grid; gap: 4px; }
+.trade-q b { font-family: var(--display); font-size: clamp(24px, 2.6vw, 36px); line-height: 1.35; }
+.trade-slider { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
+.trade-val { font-weight: 500; }
+.trade-val .num { font-size: 22px; font-weight: 700; }
+.trade-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .trade-meters { grid-template-columns: 1fr; } }
+.meter { border: 1px solid var(--hair); border-radius: var(--radius); padding: 18px 20px; background: var(--paper); border-top: 4px solid var(--hair); transition: border-color .3s; }
+.meter.good { border-top-color: var(--ok); }
+.meter.bad { border-top-color: var(--risk); }
+.meter-top { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 500; flex-wrap: wrap; }
+.meter-badge { font-size: 12.5px; padding: 2px 10px; border-radius: 999px; background: var(--paper-2); color: var(--muted); transition: background .3s, color .3s; }
+.meter-badge.good { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+.meter-badge.bad { background: color-mix(in srgb, var(--risk) 14%, transparent); color: var(--risk); }
+.meter-v { font-size: clamp(44px, 5vw, 68px); font-weight: 700; line-height: 1.1; margin-top: 10px; letter-spacing: -.02em; }
+.meter-bar { height: 8px; background: var(--paper-2); border-radius: 4px; overflow: hidden; margin-top: 14px; display: flex; }
+.meter-bar i { display: block; height: 100%; border-radius: 4px; transition: background .3s; }
+.trade-story { border-inline-start: 3px solid var(--sand); padding-inline-start: 16px; }
+.trade-story b { font-size: 18px; }
+.trade-story p { margin: 6px 0 0; line-height: 1.9; text-align: justify; color: var(--ink-2); }
+
+/* ---------- صفحة العرض ---------- */
+.show .step p, .show .lede, .show .ask p { text-align: justify; text-justify: inter-word; }
+.show .chapter { border-bottom: 0; }
+.show-foot { padding-block: 28px; border-top: 1px solid var(--hair); color: var(--muted); font-size: 13px; }
+.ask-recs { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--hair); display: grid; gap: 6px; font-size: 14px; }
+.ask-recs li::before { content: '•'; color: var(--sand); margin-inline-end: 8px; }
