@@ -3,6 +3,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AxisBars, MarketsMultiples, MarketsYearly, MixBars, OccupancyHeat, QualityMeans, RankShift, SeasonalIndex, Simpson, SuppressionTable, VisitorsLine } from '../charts/charts'
 import { Hl, MaskReveal, Rise, Wipe, quintOut } from '../components/motion'
 import { Terraces } from '../components/Mark'
+import { CinematicHero } from '../components/Hero'
+import { LandingClose, LandingKpis, LandingSimulators } from './LandingParts'
 import { useEvidence } from '../components/ui'
 import { DS, EV, labs, recommendations } from '../lib/data'
 import { fmt } from '../lib/format'
@@ -59,14 +61,14 @@ function Fig({ ev, children, caption }: { ev: string; children: ReactNode; capti
   )
 }
 
-export default function Story() {
+export default function Story({ landing = false }: { landing?: boolean }) {
   const l23 = labs.l23, l24 = labs.l24, l22 = labs.l22, l21 = labs.l21, l12 = labs.l12
   const farm = l22.sites.find((s: { site: string }) => s.site === 'مزارع المدرجات')
   const cable = l22.sites.find((s: { site: string }) => s.site === 'تلفريك أبها')
   const [full, setFull] = useState(false)
   return (
     <article className="story">
-      <header style={{ position: 'relative', overflow: 'hidden', borderBottom: '1px solid var(--hair)' }}>
+      {landing ? <><CinematicHero /><LandingKpis /></> : <header style={{ position: 'relative', overflow: 'hidden', borderBottom: '1px solid var(--hair)' }}>
         <Terraces opacity={0.1} />
         <div className="wrap" style={{ position: 'relative', paddingBlock: 'clamp(64px, 9vw, 120px)' }}>
           <div className="eyebrow">قصة البيانات</div>
@@ -76,7 +78,7 @@ export default function Story() {
           </h1>
           <p className="lede">ست محطات تقرأ البيانات التدريبية بالترتيب الذي يحتاجه صاحب القرار: متى يأتي الزوار، ومن أين، وماذا يحدث للنزل، وأين تتعثر التجربة، وما الذي يخفيه المتوسط.</p>
         </div>
-      </header>
+      </header>}
 
       <Chapter n="01" kicker="متى يأتي الزوار" title="الطلب موسمي بحدة">
         <Scrolly
@@ -160,6 +162,7 @@ export default function Story() {
         </div>
       </Chapter>
 
+      {landing && <LandingSimulators />}
       <section style={{ background: 'var(--stage)', color: 'var(--stage-ink)' }} className="stage">
         <div className="wrap section">
           <div className="eyebrow">إلى القرار</div>
@@ -182,6 +185,7 @@ export default function Story() {
           </div>
         </div>
       </section>
+      {landing && <LandingClose />}
     </article>
   )
 }

@@ -13,7 +13,6 @@ import { Mark } from './components/Mark'
 
 const ROUTES = [
   { path: '', label: 'الرئيسية' },
-  { path: 'story', label: 'القصة' },
   { path: 'dashboard', label: 'لوحة المؤشرات' },
   { path: 'executive', label: 'العرض التنفيذي' },
   { path: 'evidence', label: 'سلسلة الأدلة' },
@@ -21,16 +20,18 @@ const ROUTES = [
   { path: 'presentation', label: 'العرض التقديمي' },
 ]
 
+const Landing = () => <Story landing />
+
 export default function App() {
   const route = useHash()
   useEffect(() => { window.scrollTo({ top: 0 }) }, [route])
   const full = route === 'executive' || route === 'presentation'
-  const View = { '': Home, story: Story, dashboard: Dashboard, executive: Executive, evidence: EvidenceView, presentation: Presentation, method: Method }[route] ?? Home
+  const View = { '': Landing, overview: Home, story: Story, dashboard: Dashboard, executive: Executive, evidence: EvidenceView, presentation: Presentation, method: Method }[route] ?? Landing
   return (
     <TipProvider>
       <EvidenceProvider>
         {!full && (
-          <header className="topbar">
+          <header className={`topbar ${route === '' ? 'on-hero' : ''}`}>
             <div className="wrap">
               <a className="brand" href="#/">
                 <Mark className="brand-mark" />
