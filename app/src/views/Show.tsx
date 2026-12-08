@@ -91,13 +91,13 @@ export default function Show() {
           <motion.div className="foot-thanks" {...fadeUp}>
             <div className="foot-k">بإشراف</div>
             <div className="foot-name">الأستاذة لطيفة العبدالمحسن</div>
-            <p>شكرٌ وامتنان لإشرافها وتوجيهها طوال الدورة؛ هذا العمل ثمرة ما تعلّمناه منها.</p>
           </motion.div>
           <div className="foot-grid">
             <div>
               <div className="foot-k">إعداد</div>
               <div className="foot-v">{meta.author}</div>
-              <div className="foot-s">المشروع الختامي</div>
+              <div className="foot-s">المؤسس والمدير التنفيذي</div>
+              <div className="foot-s">ليدار للاستشارات وحلول الأعمال</div>
             </div>
             <div>
               <div className="foot-k">الدورة</div>

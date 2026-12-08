@@ -530,11 +530,11 @@ code { font-size: .88em; background: var(--paper-2); padding: 1px 6px; border-ra
 .show .step p, .show .lede, .show .ask p { text-align: justify; text-justify: inter-word; }
 .show .chapter { border-bottom: 0; }
 .show-foot { position: relative; overflow: hidden; color: #E9EFEA; padding-block: clamp(56px, 7vw, 96px) 32px; margin-top: clamp(40px, 6vw, 80px);
-  background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--sand) 26%, transparent) 0%, transparent 55%), var(--green); }
+  background: radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--green) 85%, white 0%) 0%, transparent 60%), var(--green-deep); }
 .show-foot a { color: #F6F4EE; text-decoration: none; border-bottom: 1px solid rgba(246,244,238,.3); transition: border-color .2s; }
 .show-foot a:hover { border-color: #F6F4EE; }
-.foot-thanks { max-width: 60ch; padding-bottom: clamp(32px, 4vw, 52px); margin-bottom: clamp(28px, 4vw, 44px); border-bottom: 1px solid rgba(246,244,238,.18); }
-.foot-name { font-family: var(--display); font-size: clamp(32px, 4.4vw, 58px); line-height: 1.25; color: #F6F4EE; margin-top: 6px; }
+.foot-thanks { max-width: 60ch; padding-bottom: clamp(24px, 3vw, 36px); margin-bottom: clamp(24px, 3vw, 36px); border-bottom: 1px solid rgba(246,244,238,.18); }
+.foot-name { font-family: var(--display); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.25; color: #F6F4EE; margin-top: 6px; }
 .foot-thanks p { margin: 14px 0 0; font-size: 17px; line-height: 1.9; color: rgba(233,239,234,.85); text-align: justify; }
 .foot-k { font-size: 12.5px; letter-spacing: .04em; color: var(--sand); font-weight: 600; }
 .foot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
