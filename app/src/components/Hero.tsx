@@ -61,7 +61,7 @@ export function CinematicHero() {
           transition={{ opacity: { duration: 1.6, delay: 0.3 }, scale: { duration: 26, ease: 'linear' } }}
         >
           {HERO
-            ? <img src={HERO} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            ? <img src={HERO} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 62%' }} />
             : <Ridges />}
         </motion.div>
         {!still && <>
